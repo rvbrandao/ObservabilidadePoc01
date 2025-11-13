@@ -1,0 +1,36 @@
+﻿services:
+  api:
+    build: ./
+    ports:
+      - "5000:8080"
+    depends_on:
+      - redis
+    networks:
+      - observability
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - observability
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - observability
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    networks:
+      - observability
+
+networks:
+  observability:
+    driver: bridge

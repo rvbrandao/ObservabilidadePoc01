@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Observabilidade": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
